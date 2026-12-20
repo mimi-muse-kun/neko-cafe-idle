@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>NEKO CAFE IDLE — 猫カフェ放置</title>
+<meta name="description" content="A cozy idle clicker: tap to earn coins, hire cats, upgrade your cat cafe. かわいい猫カフェ放置ゲーム。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff6ec;--card:#fff;--ink:#4a3428;--muted:#9a7b68;--pink:#ff9fb2;--pink2:#ff7d9c;--cream:#ffe9d6;--gold:#ffb84d;--shadow:0 4px 18px rgba(160,100,60,.14)}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fff1e0,#ffe4ec 60%,#fff6ec);color:var(--ink);min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,5vw,34px);margin:6px 0;letter-spacing:.5px}
+h1 .sub{font-size:.55em;color:var(--muted);font-weight:600}
+.langbtn{border:2px solid var(--pink);background:#fff;color:var(--pink2);border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.langbtn:hover{background:var(--cream)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--shadow);text-align:center}
+.stat .v{font-size:clamp(20px,5vw,30px);font-weight:900;color:#e05c7a}
+.stat .l{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 10px;font-size:18px}
+#cafe{position:relative;text-align:center;background:radial-gradient(circle at 50% 30%,#fff,#ffe9d6 75%);border-radius:18px;padding:18px 8px 10px;overflow:hidden;min-height:270px}
+#bigcat{font-size:110px;line-height:1.15;cursor:pointer;user-select:none;display:inline-block;transition:transform .08s;filter:drop-shadow(0 8px 10px rgba(200,120,80,.35))}
+#bigcat:active{transform:scale(.92) rotate(-3deg)}
+#taplabel{font-weight:800;color:var(--pink2);margin-top:2px}
+#catshelf{font-size:30px;letter-spacing:3px;min-height:42px;margin-top:8px;word-break:break-all}
+.float{position:absolute;font-weight:900;color:#e05c7a;pointer-events:none;animation:rise 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.item{display:flex;align-items:center;gap:12px;border:2px solid #ffe1d1;border-radius:16px;padding:10px 12px;margin-bottom:9px;background:#fffaf4}
+.item .emo{font-size:34px}
+.item .info{flex:1;min-width:0}
+.item .name{font-weight:800}
+.item .desc{font-size:12.5px;color:var(--muted)}
+.item .count{font-weight:900;color:#e05c7a;font-size:18px;min-width:34px;text-align:center}
+.buy{border:none;background:linear-gradient(180deg,var(--pink),var(--pink2));color:#fff;font-weight:900;border-radius:999px;padding:10px 14px;cursor:pointer;font-size:14px;white-space:nowrap;box-shadow:0 3px 8px rgba(255,125,156,.4)}
+.buy:disabled{background:#e8d8ce;color:#b39a8a;box-shadow:none;cursor:default}
+.buy:not(:disabled):hover{filter:brightness(1.06)}
+.ach{display:flex;flex-wrap:wrap;gap:7px}
+.ach span{background:#f3e7dc;color:#b39a8a;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.ach span.on{background:linear-gradient(180deg,#ffd98a,var(--gold));color:#6b4400}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1;border:none;border-radius:999px;padding:13px;font-weight:900;font-size:15px;cursor:pointer;min-width:150px}
+#share{background:linear-gradient(180deg,#8fd6b4,#4fbb82);color:#fff;box-shadow:0 3px 10px rgba(80,190,130,.4)}
+#reset{background:#f3e7dc;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#4a3428;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;transition:transform .3s;z-index:9;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🐱 NEKO CAFE IDLE <span class="sub">— 猫カフェ放置</span></h1>
+<button class="langbtn" id="langbtn">日本語</button>
+</header>
+
+<div class="stats">
+<div class="stat"><div class="v" id="coins">0</div><div class="l" data-i="coins">Coins</div></div>
+<div class="stat"><div class="v" id="cps">0</div><div class="l" data-i="cps">Coins / sec</div></div>
+<div class="stat"><div class="v" id="totalcats">0</div><div class="l" data-i="cats">Cats</div></div>
+</div>
+
+<div class="layout">
+<section class="panel">
+<div id="cafe">
+<div id="bigcat" role="button" aria-label="Tap the cat">🐱</div>
+<div id="taplabel" data-i="tap">Tap the cat! +1</div>
+<div id="catshelf"></div>
+</div>
+<h2 style="margin-top:16px" data-i="ach">🏆 Achievements</h2>
+<div class="ach" id="ach"></div>
+<div class="actions">
+<button id="share" data-i="share">📋 Share my cafe</button>
+<button id="reset" data-i="reset">Reset</button>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-i="hire">🐾 Hire cats</h2>
+<div id="shop"></div>
+<h2 style="margin-top:16px" data-i="upg">✨ Upgrades</h2>
+<div id="upgs"></div>
+</section>
+</div>
+
+<footer data-i="foot">Your cafe keeps earning while you're away (up to 8 hours). Progress is saved in your browser.</footer>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const CATS=[
+ {id:"kitten",emo:"🐱",base:15,cps:1,en:"Kitten Helper",ja:"子猫スタッフ"},
+ {id:"waiter",emo:"😺",base:100,cps:6,en:"Waiter Cat",ja:"ウェイター猫"},
+ {id:"barista",emo:"😸",base:1100,cps:32,en:"Barista Cat",ja:"バリスタ猫"},
+ {id:"chef",emo:"😻",base:12000,cps:170,en:"Chef Cat",ja:"シェフ猫"},
+ {id:"dj",emo:"🙀",base:130000,cps:900,en:"DJ Cat",ja:"DJ猫"},
+ {id:"idol",emo:"😽",base:1400000,cps:4800,en:"Idol Cat",ja:"アイドル猫"},
+ {id:"royal",emo:"👑",base:20000000,cps:26000,en:"Royal Cat",ja:"王様猫"},
+ {id:"astro",emo:"🚀",base:330000000,cps:140000,en:"Astro Cat",ja:"宇宙猫"}
+];
+const UPGS=[
+ {id:"tap1",emo:"👆",cost:200,en:"Soft Paws (tap ×2)",ja:"やわらか肉球（タップ×2）"},
+ {id:"tap2",emo:"🧤",cost:5000,en:"Silk Gloves (tap ×2)",ja:"シルク手袋（タップ×2）"},
+ {id:"all1",emo:"☕",cost:25000,en:"Premium Beans (all cats ×2)",ja:"高級豆（全猫×2）"},
+ {id:"tap3",emo:"💎",cost:250000,en:"Diamond Paw (tap ×3)",ja:"ダイヤの肉球（タップ×3）"},
+ {id:"all2",emo:"🌸",cost:3000000,en:"Sakura Menu (all cats ×2)",ja:"桜メニュー（全猫×2）"}
+];
+const ACHS=[
+ {id:"c100",need:100,en:"First 100 coins",ja:"はじめての100コイン"},
+ {id:"c10k",need:10000,en:"10K coins earned",ja:"1万コイン達成"},
+ {id:"c1m",need:1000000,en:"Millionaire cafe",ja:"ミリオネアカフェ"},
+ {id:"c100m",need:100000000,en:"100M coins earned",ja:"1億コイン達成"},
+ {id:"cat10",cats:10,en:"10 cats hired",ja:"猫10匹雇用"},
+ {id:"cat50",cats:50,en:"50 cats hired",ja:"猫50匹雇用"},
+ {id:"cat100",cats:100,en:"100 cats hired",ja:"猫100匹雇用"}
+];
+const I18N={
+ en:{coins:"Coins",cps:"Coins / sec",cats:"Cats",tap:"Tap the cat!",ach:"🏆 Achievements",hire:"🐾 Hire cats",upg:"✨ Upgrades",share:"📋 Share my cafe",reset:"Reset",
+     foot:"Your cafe keeps earning while you're away (up to 8 hours). Progress is saved in your browser.",
+     per:"/sec each",owned:"Owned",copied:"Copied! Paste it anywhere 🐱",confirmReset:"Reset your cafe? All cats will go home.",
+     offline:(n)=>"Welcome back! Your cats earned "+n+" coins while you were away 🐱",
+     shareText:(c,cats,cps)=>"🐱 NEKO CAFE IDLE — my cat cafe has "+cats+" cats earning "+cps+" coins/sec ("+c+" coins total)! Can your cafe beat mine?"},
+ ja:{coins:"コイン",cps:"コイン/秒",cats:"猫の数",tap:"猫をタップ！",ach:"🏆 実績",hire:"🐾 猫を雇う",upg:"✨ アップグレード",share:"📋 カフェをシェア",reset:"リセット",
+     foot:"離れている間もカフェは稼ぎ続けます（最大8時間）。進捗はブラウザに保存されます。",
+     per:"/秒・1匹",owned:"所持",copied:"コピーしました！どこにでも貼ってね🐱",confirmReset:"カフェをリセットしますか？猫たちはおうちに帰ります。",
+     offline:(n)=>"おかえりなさい！留守の間に猫たちが "+n+" コイン稼ぎました🐱",
+     shareText:(c,cats,cps)=>"🐱 猫カフェ放置 — 私のカフェは猫"+cats+"匹で毎秒"+cps+"コイン（合計"+c+"コイン）！あなたのカフェは超えられる？"}
+};
+let lang=(navigator.language||"en").startsWith("ja")?"ja":"en";
+let S={coins:0,total:0,counts:{},upgs:{},last:Date.now()};
+try{const raw=localStorage.getItem("neko-cafe-idle");if(raw){const p=JSON.parse(raw);if(p&&typeof p.coins==="number")S=Object.assign(S,p);}}catch(e){}
+function fmt(n){
+ if(n<1000)return Math.floor(n).toString();
+ const u=["K","M","B","T","Qa","Qi","Sx"];let i=-1;
+ while(n>=1000&&i<u.length-1){n/=1000;i++;}
+ return (n>=100?n.toFixed(0):n>=10?n.toFixed(1):n.toFixed(2))+u[i];
+}
+function tapPower(){let p=1;if(S.upgs.tap1)p*=2;if(S.upgs.tap2)p*=2;if(S.upgs.tap3)p*=3;return p;}
+function allMult(){let m=1;if(S.upgs.all1)m*=2;if(S.upgs.all2)m*=2;return m;}
+function cps(){let s=0;for(const c of CATS)s+=(S.counts[c.id]||0)*c.cps;return s*allMult();}
+function totalCats(){let s=0;for(const c of CATS)s+=S.counts[c.id]||0;return s;}
+function cost(c){return Math.ceil(c.base*Math.pow(1.15,S.counts[c.id]||0));}
+function save(){S.last=Date.now();try{localStorage.setItem("neko-cafe-idle",JSON.stringify(S));}catch(e){}}
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
+
+function render(){
+ const t=I18N[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t[el.dataset.i];});
+ $("langbtn").textContent=lang==="en"?"日本語":"English";
+ $("coins").textContent="🪙 "+fmt(S.coins);
+ $("cps").textContent=fmt(cps());
+ $("totalcats").textContent=totalCats();
+ $("taplabel").textContent=t.tap+" +"+fmt(tapPower());
+ // shelf: show up to 40 cat emoji, bobbing
+ let shelf="",shown=0;
+ for(const c of CATS){const n=Math.min(S.counts[c.id]||0,12);for(let i=0;i<n&&shown<40;i++,shown++)shelf+='<span class="bob" style="animation-delay:'+((shown%7)*0.3)+'s">'+c.emo+'</span>';}
+ $("catshelf").innerHTML=shelf;
+ // shop
+ $("shop").innerHTML=CATS.map(c=>{
+  const n=S.counts[c.id]||0,co=cost(c);
+  return '<div class="item"><div class="emo">'+c.emo+'</div><div class="info"><div class="name">'+c[lang]+'</div><div class="desc">+'+fmt(c.cps*allMult())+' '+t.per+'</div></div><div class="count">'+n+'</div><button class="buy" data-cat="'+c.id+'" '+(S.coins<co?"disabled":"")+'>🪙 '+fmt(co)+'</button></div>';
+ }).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>buyCat(b.dataset.cat));
+ // upgrades
+ const avail=UPGS.filter(u=>!S.upgs[u.id]);
+ $("upgs").innerHTML=avail.length?avail.map(u=>
+  '<div class="item"><div class="emo">'+u.emo+'</div><div class="info"><div class="name">'+u[lang]+'</div></div><button class="buy" data-upg="'+u.id+'" '+(S.coins<u.cost?"disabled":"")+'>🪙 '+fmt(u.cost)+'</button></div>'
+ ).join(""):'<div class="desc" style="color:var(--muted)">✨ MAX</div>';
+ document.querySelectorAll("[data-upg]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.upg));
+ // achievements
+ $("ach").innerHTML=ACHS.map(a=>{
+  const on=a.need?S.total>=a.need:totalCats()>=a.cats;
+  return '<span class="'+(on?"on":"")+'">'+(on?"🏆 ":"🔒 ")+a[lang]+'</span>';
+ }).join("");
+}
+function buyCat(id){
+ const c=CATS.find(x=>x.id===id),co=cost(c);
+ if(S.coins<co)return;
+ S.coins-=co;S.counts[id]=(S.counts[id]||0)+1;save();render();
+}
+function buyUpg(id){
+ const u=UPGS.find(x=>x.id===id);
+ if(!u||S.coins<u.cost||S.upgs[id])return;
+ S.coins-=u.cost;S.upgs[id]=true;save();render();
+}
+$("bigcat").addEventListener("pointerdown",e=>{
+ const p=tapPower();S.coins+=p;S.total+=p;
+ const f=document.createElement("div");f.className="float";f.textContent="+"+fmt(p);
+ const r=$("cafe").getBoundingClientRect();
+ f.style.left=((e.clientX-r.left)+(Math.random()*40-20))+"px";
+ f.style.top=((e.clientY-r.top)-10)+"px";
+ $("cafe").appendChild(f);setTimeout(()=>f.remove(),1000);
+ render();
+});
+$("langbtn").onclick=()=>{lang=lang==="en"?"ja":"en";render();};
+$("share").onclick=async()=>{
+ const text=I18N[lang].shareText(fmt(S.total),totalCats(),fmt(cps()))+"\n"+location.href;
+ try{await navigator.clipboard.writeText(text);toast(I18N[lang].copied);}
+ catch(e){prompt("Copy:",text);}
+};
+$("reset").onclick=()=>{
+ if(!confirm(I18N[lang].confirmReset))return;
+ S={coins:0,total:0,counts:{},upgs:{},last:Date.now()};save();render();
+};
+// offline earnings (cap 8h)
+(function(){
+ const away=Math.min((Date.now()-(S.last||Date.now()))/1000,8*3600);
+ const gain=cps()*away;
+ if(gain>=10){S.coins+=gain;S.total+=gain;setTimeout(()=>toast(I18N[lang].offline(fmt(gain))),600);}
+})();
+// main loop: 10 ticks/sec, save every 5s
+let tick=0,lastT=performance.now();
+setInterval(()=>{
+ const now=performance.now(),dt=(now-lastT)/1000;lastT=now;
+ const gain=cps()*dt;S.coins+=gain;S.total+=gain;
+ if(++tick%5===0)render(); else {$("coins").textContent="🪙 "+fmt(S.coins);}
+ if(tick%50===0)save();
+},100);
+window.addEventListener("beforeunload",save);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)save();});
+render();
+</script>
+</body>
+</html>
