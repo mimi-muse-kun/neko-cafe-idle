@@ -102,6 +102,7 @@ const CATS=[
  {id:"barista",emo:"😸",base:1100,cps:32,en:"Barista Cat",ja:"バリスタ猫"},
  {id:"chef",emo:"😻",base:12000,cps:170,en:"Chef Cat",ja:"シェフ猫"},
  {id:"dj",emo:"🙀",base:130000,cps:900,en:"DJ Cat",ja:"DJ猫"},
+ {id:"snow",emo:"❄️",base:450000,cps:2100,en:"Snow Cat Yuki",ja:"雪猫ユキ"},
  {id:"idol",emo:"😽",base:1400000,cps:4800,en:"Idol Cat",ja:"アイドル猫"},
  {id:"royal",emo:"👑",base:20000000,cps:26000,en:"Royal Cat",ja:"王様猫"},
  {id:"astro",emo:"🚀",base:330000000,cps:140000,en:"Astro Cat",ja:"宇宙猫"}
@@ -111,7 +112,8 @@ const UPGS=[
  {id:"tap2",emo:"🧤",cost:5000,en:"Silk Gloves (tap ×2)",ja:"シルク手袋（タップ×2）"},
  {id:"all1",emo:"☕",cost:25000,en:"Premium Beans (all cats ×2)",ja:"高級豆（全猫×2）"},
  {id:"tap3",emo:"💎",cost:250000,en:"Diamond Paw (tap ×3)",ja:"ダイヤの肉球（タップ×3）"},
- {id:"all2",emo:"🌸",cost:3000000,en:"Sakura Menu (all cats ×2)",ja:"桜メニュー（全猫×2）"}
+ {id:"all2",emo:"🌸",cost:3000000,en:"Sakura Menu (all cats ×2)",ja:"桜メニュー（全猫×2）"},
+ {id:"all3",emo:"❄️",cost:50000000,en:"Winter Menu (all cats ×2)",ja:"冬メニュー（全猫×2）"}
 ];
 const ACHS=[
  {id:"c100",need:100,en:"First 100 coins",ja:"はじめての100コイン"},
@@ -120,7 +122,8 @@ const ACHS=[
  {id:"c100m",need:100000000,en:"100M coins earned",ja:"1億コイン達成"},
  {id:"cat10",cats:10,en:"10 cats hired",ja:"猫10匹雇用"},
  {id:"cat50",cats:50,en:"50 cats hired",ja:"猫50匹雇用"},
- {id:"cat100",cats:100,en:"100 cats hired",ja:"猫100匹雇用"}
+ {id:"cat100",cats:100,en:"100 cats hired",ja:"猫100匹雇用"},
+ {id:"cat200",cats:200,en:"200 cats hired",ja:"猫200匹雇用"}
 ];
 const I18N={
  en:{coins:"Coins",cps:"Coins / sec",cats:"Cats",tap:"Tap the cat!",ach:"🏆 Achievements",hire:"🐾 Hire cats",upg:"✨ Upgrades",share:"📋 Share my cafe",reset:"Reset",
@@ -144,7 +147,7 @@ function fmt(n){
  return (n>=100?n.toFixed(0):n>=10?n.toFixed(1):n.toFixed(2))+u[i];
 }
 function tapPower(){let p=1;if(S.upgs.tap1)p*=2;if(S.upgs.tap2)p*=2;if(S.upgs.tap3)p*=3;return p;}
-function allMult(){let m=1;if(S.upgs.all1)m*=2;if(S.upgs.all2)m*=2;return m;}
+function allMult(){let m=1;if(S.upgs.all1)m*=2;if(S.upgs.all2)m*=2;if(S.upgs.all3)m*=2;return m;}
 function cps(){let s=0;for(const c of CATS)s+=(S.counts[c.id]||0)*c.cps;return s*allMult();}
 function totalCats(){let s=0;for(const c of CATS)s+=S.counts[c.id]||0;return s;}
 function cost(c){return Math.ceil(c.base*Math.pow(1.15,S.counts[c.id]||0));}
