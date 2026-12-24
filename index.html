@@ -23,17 +23,33 @@ h1 .sub{font-size:.55em;color:var(--muted);font-weight:600}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
 .panel{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
 .panel h2{margin:0 0 10px;font-size:18px}
-#cafe{position:relative;text-align:center;background:radial-gradient(circle at 50% 30%,#fff,#ffe9d6 75%);border-radius:18px;padding:18px 8px 10px;overflow:hidden;min-height:270px}
-#bigcat{font-size:110px;line-height:1.15;cursor:pointer;user-select:none;display:inline-block;transition:transform .08s;filter:drop-shadow(0 8px 10px rgba(200,120,80,.35))}
+#cafe{position:relative;text-align:center;border-radius:18px;padding:34px 8px 10px;overflow:hidden;min-height:330px;
+ background:
+  repeating-linear-gradient(90deg,#ff9fb2 0 34px,#fff3e6 34px 68px) top/100% 26px no-repeat,
+  radial-gradient(circle at 50% 26%,#fff 0,#ffe9d6 58%,#ffd9c2 100%);
+ box-shadow:inset 0 -34px 0 rgba(190,120,70,.20),inset 0 0 0 2px #ffe1d1}
+#cafe:before{content:"";position:absolute;left:14px;top:42px;width:74px;height:88px;border-radius:36px 36px 10px 10px;
+ background:linear-gradient(180deg,#bfe6ff,#eaf7ff);border:5px solid #fff;box-shadow:0 3px 8px rgba(120,80,50,.18)}
+#cafe:after{content:"☕  🐾  🍰";position:absolute;right:16px;top:44px;font-size:19px;opacity:.75;letter-spacing:2px}
+#bigcat{position:relative;z-index:2;width:172px;height:172px;cursor:pointer;user-select:none;display:inline-block;transition:transform .08s;filter:drop-shadow(0 10px 10px rgba(200,120,80,.35))}
+#bigcat svg{width:100%;height:100%;display:block}
 #bigcat:active{transform:scale(.92) rotate(-3deg)}
-#taplabel{font-weight:800;color:var(--pink2);margin-top:2px}
-#catshelf{font-size:30px;letter-spacing:3px;min-height:42px;margin-top:8px;word-break:break-all}
-.float{position:absolute;font-weight:900;color:#e05c7a;pointer-events:none;animation:rise 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+#taplabel{position:relative;z-index:2;font-weight:800;color:var(--pink2);margin-top:0}
+#statusline{position:relative;z-index:2;min-height:22px;font-weight:900;color:#c47b00;font-size:14px}
+#catshelf{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:1px 3px;min-height:58px;margin-top:4px;padding:0 4px}
+.shelfcat{width:46px;height:46px;display:inline-block;animation:walk 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px rgba(160,100,60,.25))}
+.shelfcat svg{width:100%;height:100%;display:block}
+@keyframes walk{0%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(5px,-6px) rotate(2deg)}100%{transform:translate(10px,0) rotate(-1deg)}}
+.float{position:absolute;z-index:5;font-weight:900;color:#e05c7a;pointer-events:none;animation:rise 1s ease-out forwards;text-shadow:0 1px 0 #fff}
 @keyframes rise{to{transform:translateY(-90px);opacity:0}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.bob{display:inline-block;animation:bob 2.2s ease-in-out infinite}
-.item{display:flex;align-items:center;gap:12px;border:2px solid #ffe1d1;border-radius:16px;padding:10px 12px;margin-bottom:9px;background:#fffaf4}
-.item .emo{font-size:34px}
+#goldenfish{position:absolute;z-index:6;left:-70px;font-size:46px;background:none;border:none;cursor:pointer;padding:6px;
+ filter:drop-shadow(0 0 12px gold);animation:swim 12s linear forwards}
+@keyframes swim{0%{transform:translateX(0) translateY(0) rotate(-4deg)}25%{transform:translateX(30vw) translateY(-16px) rotate(4deg)}
+ 50%{transform:translateX(55vw) translateY(8px) rotate(-4deg)}75%{transform:translateX(80vw) translateY(-12px) rotate(4deg)}
+ 100%{transform:translateX(115vw) translateY(0) rotate(-4deg)}}
+.item{display:flex;align-items:center;gap:12px;border:2px solid #ffe1d1;border-radius:16px;padding:8px 12px;margin-bottom:9px;background:#fffaf4}
+.item .emo{font-size:34px;width:58px;height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:center}
+.item .emo svg{width:58px;height:58px;display:block}
 .item .info{flex:1;min-width:0}
 .item .name{font-weight:800}
 .item .desc{font-size:12.5px;color:var(--muted)}
@@ -44,6 +60,13 @@ h1 .sub{font-size:.55em;color:var(--muted);font-weight:600}
 .ach{display:flex;flex-wrap:wrap;gap:7px}
 .ach span{background:#f3e7dc;color:#b39a8a;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
 .ach span.on{background:linear-gradient(180deg,#ffd98a,var(--gold));color:#6b4400}
+.shrine{margin-top:16px;border:2px solid #f2d492;background:linear-gradient(180deg,#fffaf0,#fff2d8);border-radius:18px;padding:14px}
+.shrine h2{margin:0 0 6px}
+.shrine p{margin:4px 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.shrine .bells{font-size:20px;font-weight:900;color:#b97d00}
+#prestige{width:100%;border:none;border-radius:999px;padding:12px;margin-top:9px;font-weight:900;font-size:15px;cursor:pointer;
+ background:linear-gradient(180deg,#ffd98a,#f5a623);color:#6b4400;box-shadow:0 3px 10px rgba(245,166,35,.4)}
+#prestige:disabled{background:#e8d8ce;color:#b39a8a;box-shadow:none;cursor:default}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .actions button{flex:1;border:none;border-radius:999px;padding:13px;font-weight:900;font-size:15px;cursor:pointer;min-width:150px}
 #share{background:linear-gradient(180deg,#8fd6b4,#4fbb82);color:#fff;box-shadow:0 3px 10px rgba(80,190,130,.4)}
@@ -69,9 +92,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-
 <div class="layout">
 <section class="panel">
 <div id="cafe">
-<div id="bigcat" role="button" aria-label="Tap the cat">🐱</div>
+<div id="bigcat" role="button" aria-label="Tap the cat"></div>
 <div id="taplabel" data-i="tap">Tap the cat! +1</div>
+<div id="statusline"></div>
 <div id="catshelf"></div>
+</div>
+<div class="shrine">
+<h2 data-i="shrine">🔔 Cat Shrine Bells</h2>
+<div class="bells" id="bellinfo"></div>
+<p id="shrineinfo"></p>
+<button id="prestige"></button>
 </div>
 <h2 style="margin-top:16px" data-i="ach">🏆 Achievements</h2>
 <div class="ach" id="ach"></div>
@@ -89,75 +119,168 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-
 </section>
 </div>
 
-<footer data-i="foot">Your cafe keeps earning while you're away (up to 8 hours). Progress is saved in your browser.</footer>
+<footer id="foot"></footer>
 </div>
 <div id="toast"></div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+/* fur / belly / ear colours + accessory drive the SVG character for each cat */
 const CATS=[
- {id:"kitten",emo:"🐱",base:15,cps:1,en:"Kitten Helper",ja:"子猫スタッフ"},
- {id:"waiter",emo:"😺",base:100,cps:6,en:"Waiter Cat",ja:"ウェイター猫"},
- {id:"barista",emo:"😸",base:1100,cps:32,en:"Barista Cat",ja:"バリスタ猫"},
- {id:"chef",emo:"😻",base:12000,cps:170,en:"Chef Cat",ja:"シェフ猫"},
- {id:"dj",emo:"🙀",base:130000,cps:900,en:"DJ Cat",ja:"DJ猫"},
- {id:"snow",emo:"❄️",base:450000,cps:2100,en:"Snow Cat Yuki",ja:"雪猫ユキ"},
- {id:"idol",emo:"😽",base:1400000,cps:4800,en:"Idol Cat",ja:"アイドル猫"},
- {id:"royal",emo:"👑",base:20000000,cps:26000,en:"Royal Cat",ja:"王様猫"},
- {id:"typing",emo:"⌨️🐱",base:80000000,cps:60000,en:"Typing Cat",ja:"タイピング猫",
+ {id:"kitten",emo:"🐱",base:15,cps:1,en:"Kitten Helper",ja:"子猫スタッフ",fur:"#ffd9a8",belly:"#fff4e0",ear:"#ffb3c2",acc:"bow"},
+ {id:"waiter",emo:"😺",base:100,cps:6,en:"Waiter Cat",ja:"ウェイター猫",fur:"#ffffff",belly:"#fff0f3",ear:"#ffc2d1",acc:"bowtie"},
+ {id:"barista",emo:"😸",base:1100,cps:32,en:"Barista Cat",ja:"バリスタ猫",fur:"#c98d5e",belly:"#f3ddc4",ear:"#e8a0a0",acc:"cap"},
+ {id:"chef",emo:"😻",base:12000,cps:170,en:"Chef Cat",ja:"シェフ猫",fur:"#f7f0e6",belly:"#ffffff",ear:"#ffc2d1",acc:"chef"},
+ {id:"dj",emo:"🙀",base:130000,cps:900,en:"DJ Cat",ja:"DJ猫",fur:"#5b5b7a",belly:"#c9c9e8",ear:"#ff9fb2",acc:"phones"},
+ {id:"snow",emo:"❄️",base:450000,cps:2100,en:"Snow Cat Yuki",ja:"雪猫ユキ",fur:"#dff2ff",belly:"#ffffff",ear:"#a8d8ff",acc:"scarf"},
+ {id:"idol",emo:"😽",base:1400000,cps:4800,en:"Idol Cat",ja:"アイドル猫",fur:"#ffc7dd",belly:"#fff0f6",ear:"#ff8fb5",acc:"mic"},
+ {id:"royal",emo:"👑",base:20000000,cps:26000,en:"Royal Cat",ja:"王様猫",fur:"#f2c14e",belly:"#fff3cf",ear:"#e89a7a",acc:"crown"},
+ {id:"typing",emo:"⌨️🐱",base:80000000,cps:60000,en:"Typing Cat",ja:"タイピング猫",fur:"#b8b0a8",belly:"#f0ebe4",ear:"#ffc2d1",acc:"keyboard",
   descEn:"Types cafe order slips at 41 WPM, paws flying.",
   descJa:"41 WPMでカフェの伝票を打つ猫。肉球が止まらない。"},
- {id:"astro",emo:"🚀",base:330000000,cps:140000,en:"Astro Cat",ja:"宇宙猫"}
+ {id:"santa",emo:"🎅🐱",base:150000000,cps:90000,en:"Santa Cat",ja:"サンタ猫",fur:"#e8a06a",belly:"#fff4e0",ear:"#d97a6a",acc:"santa",
+  descEn:"Delivers presents, then naps by the register. Hot milk, please.",
+  descJa:"プレゼントを配って、レジの横でひと休み。ホットミルク一杯ください。"},
+ {id:"astro",emo:"🚀",base:330000000,cps:140000,en:"Astro Cat",ja:"宇宙猫",fur:"#d9d4f5",belly:"#ffffff",ear:"#b3a6e8",acc:"helmet"}
 ];
 const UPGS=[
  {id:"tap1",emo:"👆",cost:200,en:"Soft Paws (tap ×2)",ja:"やわらか肉球（タップ×2）"},
  {id:"tap2",emo:"🧤",cost:5000,en:"Silk Gloves (tap ×2)",ja:"シルク手袋（タップ×2）"},
  {id:"all1",emo:"☕",cost:25000,en:"Premium Beans (all cats ×2)",ja:"高級豆（全猫×2）"},
  {id:"tap3",emo:"💎",cost:250000,en:"Diamond Paw (tap ×3)",ja:"ダイヤの肉球（タップ×3）"},
+ {id:"off1",emo:"🌙",cost:1000000,en:"Night Shift (offline up to 12h)",ja:"夜勤シフト（オフライン上限12時間）"},
  {id:"all2",emo:"🌸",cost:3000000,en:"Sakura Menu (all cats ×2)",ja:"桜メニュー（全猫×2）"},
- {id:"all3",emo:"❄️",cost:50000000,en:"Winter Menu (all cats ×2)",ja:"冬メニュー（全猫×2）"}
+ {id:"lure",emo:"🎣",cost:10000000,en:"Golden Lure (golden fish twice as often)",ja:"金のルアー（ゴールデンフィッシュ2倍）"},
+ {id:"tap4",emo:"🐾",cost:20000000,en:"Golden Paw (tap ×3)",ja:"金の肉球（タップ×3）"},
+ {id:"all3",emo:"❄️",cost:50000000,en:"Winter Menu (all cats ×2)",ja:"冬メニュー（全猫×2）"},
+ {id:"off2",emo:"🛏️",cost:100000000,en:"Cozy Nap Room (offline up to 24h)",ja:"お昼寝部屋（オフライン上限24時間）"},
+ {id:"all4",emo:"🎄",cost:500000000,en:"Christmas Menu (all cats ×2)",ja:"クリスマスメニュー（全猫×2）"}
 ];
 const ACHS=[
- {id:"c100",need:100,en:"First 100 coins",ja:"はじめての100コイン"},
- {id:"c10k",need:10000,en:"10K coins earned",ja:"1万コイン達成"},
- {id:"c1m",need:1000000,en:"Millionaire cafe",ja:"ミリオネアカフェ"},
- {id:"c100m",need:100000000,en:"100M coins earned",ja:"1億コイン達成"},
- {id:"cat10",cats:10,en:"10 cats hired",ja:"猫10匹雇用"},
- {id:"cat50",cats:50,en:"50 cats hired",ja:"猫50匹雇用"},
- {id:"cat100",cats:100,en:"100 cats hired",ja:"猫100匹雇用"},
- {id:"cat200",cats:200,en:"200 cats hired",ja:"猫200匹雇用"}
+ {id:"c100",test:()=>S.total>=100,en:"First 100 coins",ja:"はじめての100コイン"},
+ {id:"c10k",test:()=>S.total>=10000,en:"10K coins earned",ja:"1万コイン達成"},
+ {id:"c1m",test:()=>S.total>=1000000,en:"Millionaire cafe",ja:"ミリオネアカフェ"},
+ {id:"c100m",test:()=>S.total>=100000000,en:"100M coins earned",ja:"1億コイン達成"},
+ {id:"c1b",test:()=>S.total>=1000000000,en:"Billion-coin cafe",ja:"10億コイン達成"},
+ {id:"c10b",test:()=>S.total>=10000000000,en:"10B coins earned",ja:"100億コイン達成"},
+ {id:"cat10",test:()=>totalCats()>=10,en:"10 cats hired",ja:"猫10匹雇用"},
+ {id:"cat50",test:()=>totalCats()>=50,en:"50 cats hired",ja:"猫50匹雇用"},
+ {id:"cat100",test:()=>totalCats()>=100,en:"100 cats hired",ja:"猫100匹雇用"},
+ {id:"cat200",test:()=>totalCats()>=200,en:"200 cats hired",ja:"猫200匹雇用"},
+ {id:"cat500",test:()=>totalCats()>=500,en:"500 cats hired",ja:"猫500匹雇用"},
+ {id:"alltypes",test:()=>CATS.every(c=>(S.counts[c.id]||0)>0),en:"Every kind of cat",ja:"全種類の猫が集合"},
+ {id:"santa1",test:()=>(S.counts.santa||0)>0,en:"Santa Cat joined",ja:"サンタ猫が入店"},
+ {id:"tap1000",test:()=>S.taps>=1000,en:"1,000 taps",ja:"1000回タップ"},
+ {id:"gold1",test:()=>S.golden>=1,en:"First golden fish",ja:"はじめてのゴールデンフィッシュ"},
+ {id:"gold10",test:()=>S.golden>=10,en:"10 golden fish",ja:"ゴールデンフィッシュ10回"},
+ {id:"prestige1",test:()=>S.prestiges>=1,en:"First shrine bell",ja:"はじめての猫神社の鈴"},
+ {id:"bells10",test:()=>S.bells>=10,en:"10 shrine bells",ja:"猫神社の鈴10個"},
+ {id:"daily3",test:()=>S.dailyStreak>=3,en:"3-day cafe streak",ja:"3日連続オープン"},
+ {id:"daily7",test:()=>S.dailyStreak>=7,en:"7-day cafe streak",ja:"7日連続オープン"}
 ];
 const I18N={
  en:{coins:"Coins",cps:"Coins / sec",cats:"Cats",tap:"Tap the cat!",ach:"🏆 Achievements",hire:"🐾 Hire cats",upg:"✨ Upgrades",share:"📋 Share my cafe",reset:"Reset",
-     foot:"Your cafe keeps earning while you're away (up to 8 hours). Progress is saved in your browser.",
-     per:"/sec each",owned:"Owned",copied:"Copied! Paste it anywhere 🐱",confirmReset:"Reset your cafe? All cats will go home.",
+     shrine:"🔔 Cat Shrine Bells",
+     foot:(h)=>"Your cafe keeps earning while you're away (up to "+h+" hours). A golden fish swims by now and then — tap it! Progress is saved in your browser.",
+     per:"/sec each",owned:"Owned",copied:"Copied! Paste it anywhere 🐱",confirmReset:"Reset your cafe? All cats, bells and records will go home.",
      offline:(n)=>"Welcome back! Your cats earned "+n+" coins while you were away 🐱",
-     shareText:(c,cats,cps)=>"🐱 NEKO CAFE IDLE — my cat cafe has "+cats+" cats earning "+cps+" coins/sec ("+c+" coins total)! Can your cafe beat mine?"},
+     daily:(n,streak)=>"🎁 Daily bonus: +"+n+" coins! ("+streak+"-day streak)",
+     bells:(b,m)=>"🔔 "+b+" bells · all income ×"+m,
+     shrineInfo:(pending)=>"Ring the shrine bell to start a fresh cafe. Coins, cats and upgrades reset, but each bell you keep boosts all income by +25% forever. Earn 50M coins in one run for your first bell."+(pending>0?" You would gain 🔔 "+pending+" now.":""),
+     prestigeBtn:(pending)=>pending>0?("🔔 Ring the bell (+"+pending+" bells)"):"🔔 Not enough coins yet",
+     confirmPrestige:(pending)=>"Start a fresh cafe and gain 🔔 "+pending+" shrine bells? Coins, cats and upgrades will reset. Bells, achievements and records stay.",
+     prestiged:(pending,b)=>"🔔 The bell rings! +"+pending+" bells (now "+b+"). A brand-new cafe opens!",
+     frenzy:(s)=>"🐠 GOLDEN FRENZY! Income ×7 for "+s+"s!",
+     goldenCoins:(n)=>"🐠 Golden fish! +"+n+" coins!",
+     achGet:(name)=>"🏆 Achievement: "+name,
+     shareText:(c,cats,cps,bells)=>"🐱 NEKO CAFE IDLE — my cat cafe has "+cats+" cats earning "+cps+" coins/sec ("+c+" coins total"+(bells>0?", 🔔"+bells+" shrine bells":"")+")! Can your cafe beat mine?"},
  ja:{coins:"コイン",cps:"コイン/秒",cats:"猫の数",tap:"猫をタップ！",ach:"🏆 実績",hire:"🐾 猫を雇う",upg:"✨ アップグレード",share:"📋 カフェをシェア",reset:"リセット",
-     foot:"離れている間もカフェは稼ぎ続けます（最大8時間）。進捗はブラウザに保存されます。",
-     per:"/秒・1匹",owned:"所持",copied:"コピーしました！どこにでも貼ってね🐱",confirmReset:"カフェをリセットしますか？猫たちはおうちに帰ります。",
+     shrine:"🔔 猫神社の鈴",
+     foot:(h)=>"離れている間もカフェは稼ぎ続けます（最大"+h+"時間）。ときどきゴールデンフィッシュが泳いでくるのでタップしてね！進捗はブラウザに保存されます。",
+     per:"/秒・1匹",owned:"所持",copied:"コピーしました！どこにでも貼ってね🐱",confirmReset:"カフェをリセットしますか？猫も鈴も記録も全部おうちに帰ります。",
      offline:(n)=>"おかえりなさい！留守の間に猫たちが "+n+" コイン稼ぎました🐱",
-     shareText:(c,cats,cps)=>"🐱 猫カフェ放置 — 私のカフェは猫"+cats+"匹で毎秒"+cps+"コイン（合計"+c+"コイン）！あなたのカフェは超えられる？"}
+     daily:(n,streak)=>"🎁 デイリーボーナス: +"+n+" コイン！（"+streak+"日連続）",
+     bells:(b,m)=>"🔔 鈴 "+b+" 個 · 全収入 ×"+m,
+     shrineInfo:(pending)=>"猫神社の鈴を鳴らすと、カフェを最初から始められます。コイン・猫・アップグレードはリセットされますが、鈴1個ごとに全収入がずっと+25%になります。1回の営業で5000万コイン稼ぐと最初の鈴がもらえます。"+(pending>0?" いま鳴らすと 🔔 "+pending+" 個もらえます。":""),
+     prestigeBtn:(pending)=>pending>0?("🔔 鈴を鳴らす（+"+pending+"個）"):"🔔 まだコインが足りない",
+     confirmPrestige:(pending)=>"カフェを最初から始めて、猫神社の鈴を 🔔 "+pending+" 個もらいますか？コイン・猫・アップグレードはリセットされます。鈴・実績・記録は残ります。",
+     prestiged:(pending,b)=>"🔔 鈴が鳴った！ +"+pending+"個（合計"+b+"個）。新しいカフェがオープン！",
+     frenzy:(s)=>"🐠 ゴールデンフィーバー！ "+s+"秒間 収入×7！",
+     goldenCoins:(n)=>"🐠 ゴールデンフィッシュ！ +"+n+" コイン！",
+     achGet:(name)=>"🏆 実績解除: "+name,
+     shareText:(c,cats,cps,bells)=>"🐱 猫カフェ放置 — 私のカフェは猫"+cats+"匹で毎秒"+cps+"コイン（合計"+c+"コイン"+(bells>0?"、🔔鈴"+bells+"個":"")+"）！あなたのカフェは超えられる？"}
 };
 let lang=(navigator.language||"en").startsWith("ja")?"ja":"en";
-let S={coins:0,total:0,counts:{},upgs:{},last:Date.now()};
-try{const raw=localStorage.getItem("neko-cafe-idle");if(raw){const p=JSON.parse(raw);if(p&&typeof p.coins==="number")S=Object.assign(S,p);}}catch(e){}
+/* Save shape: original fields (coins/total/counts/upgs/last) are kept as-is;
+   new fields get defaults so old saves load unchanged. */
+const DEFAULTS={coins:0,total:0,counts:{},upgs:{},last:Date.now(),
+  bells:0,prestiges:0,runTotal:null,golden:0,taps:0,lastDaily:"",dailyStreak:0,achSeen:null};
+let S=Object.assign({},DEFAULTS);
+try{const raw=localStorage.getItem("neko-cafe-idle");if(raw){const p=JSON.parse(raw);if(p&&typeof p.coins==="number")S=Object.assign({},DEFAULTS,p);}}catch(e){}
+if(!S.counts||typeof S.counts!=="object")S.counts={};
+if(!S.upgs||typeof S.upgs!=="object")S.upgs={};
+if(typeof S.runTotal!=="number")S.runTotal=S.total||0; /* old saves: lifetime total counts as this run */
+let frenzyUntil=0;
 function fmt(n){
  if(n<1000)return Math.floor(n).toString();
- const u=["K","M","B","T","Qa","Qi","Sx"];let i=-1;
+ const u=["K","M","B","T","Qa","Qi","Sx","Sp","Oc"];let i=-1;
  while(n>=1000&&i<u.length-1){n/=1000;i++;}
  return (n>=100?n.toFixed(0):n>=10?n.toFixed(1):n.toFixed(2))+u[i];
 }
-function tapPower(){let p=1;if(S.upgs.tap1)p*=2;if(S.upgs.tap2)p*=2;if(S.upgs.tap3)p*=3;return p;}
-function allMult(){let m=1;if(S.upgs.all1)m*=2;if(S.upgs.all2)m*=2;if(S.upgs.all3)m*=2;return m;}
+function bellMult(){return 1+0.25*(S.bells||0);}
+function frenzyMult(){return Date.now()<frenzyUntil?7:1;}
+function tapPower(){let p=1;if(S.upgs.tap1)p*=2;if(S.upgs.tap2)p*=2;if(S.upgs.tap3)p*=3;if(S.upgs.tap4)p*=3;return p*bellMult()*frenzyMult();}
+function allMult(){let m=1;if(S.upgs.all1)m*=2;if(S.upgs.all2)m*=2;if(S.upgs.all3)m*=2;if(S.upgs.all4)m*=2;return m*bellMult()*frenzyMult();}
 function cps(){let s=0;for(const c of CATS)s+=(S.counts[c.id]||0)*c.cps;return s*allMult();}
 function totalCats(){let s=0;for(const c of CATS)s+=S.counts[c.id]||0;return s;}
 function cost(c){return Math.ceil(c.base*Math.pow(1.15,S.counts[c.id]||0));}
+function offlineCapHours(){return S.upgs.off2?24:(S.upgs.off1?12:8);}
+function pendingBells(){return Math.floor(Math.sqrt(Math.max(0,S.runTotal)/50000000));}
+function earn(n){S.coins+=n;S.total+=n;S.runTotal+=n;}
 function save(){S.last=Date.now();try{localStorage.setItem("neko-cafe-idle",JSON.stringify(S));}catch(e){}}
 let toastTimer=null;
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3400);}
 
+/* ---- SVG cat character: same body, per-cat colours and accessory ---- */
+function accessory(acc){
+ switch(acc){
+  case "bow":return '<g transform="translate(70,20)"><path d="M0 0 L-11 -7 L-11 7 Z M0 0 L11 -7 L11 7 Z" fill="#ff7d9c"/><circle r="4" fill="#e05c7a"/></g>';
+  case "bowtie":return '<g transform="translate(50,74)"><path d="M0 0 L-12 -6 L-12 6 Z M0 0 L12 -6 L12 6 Z" fill="#4a3428"/><circle r="3.5" fill="#2e2019"/></g>';
+  case "cap":return '<path d="M28 26 Q50 8 72 26 L72 30 L28 30 Z" fill="#8a5a33"/><rect x="24" y="29" width="52" height="6" rx="3" fill="#6f4525"/>';
+  case "chef":return '<g fill="#ffffff" stroke="#e3d5c8"><circle cx="38" cy="18" r="11"/><circle cx="54" cy="13" r="13"/><circle cx="66" cy="20" r="10"/><rect x="30" y="22" width="42" height="11" rx="4"/></g>';
+  case "phones":return '<path d="M24 44 Q24 14 50 14 Q76 14 76 44" fill="none" stroke="#33334d" stroke-width="6"/><rect x="16" y="40" width="13" height="22" rx="6" fill="#ff7d9c"/><rect x="71" y="40" width="13" height="22" rx="6" fill="#ff7d9c"/><text x="80" y="30" font-size="16" fill="#7a6fd0">♪</text>';
+  case "scarf":return '<path d="M30 70 Q50 80 70 70 L70 80 Q50 90 30 80 Z" fill="#7ec3f0"/><rect x="60" y="76" width="10" height="18" rx="4" fill="#5aa9e6"/><g stroke="#a8d8ff" stroke-width="2.4" stroke-linecap="round"><path d="M82 22 v14 M75 29 h14 M77 24 l10 10 M87 24 l-10 10"/></g>';
+  case "mic":return '<path d="M50 8 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.3 -5.1 7.3 -1 Z" fill="#ffd166" stroke="#e0a800"/><g transform="rotate(24 78 78)"><rect x="74" y="72" width="8" height="20" rx="4" fill="#555"/><circle cx="78" cy="66" r="9" fill="#c9c9c9" stroke="#999"/></g>';
+  case "crown":return '<path d="M32 24 L36 8 L46 18 L50 5 L55 18 L65 8 L69 24 Z" fill="#ffd166" stroke="#e0a800" stroke-width="2"/><circle cx="50" cy="17" r="3.4" fill="#ff7d9c"/>';
+  case "keyboard":return '<g><rect x="24" y="80" width="52" height="15" rx="4" fill="#5b5b7a"/><g fill="#e8e8f5"><rect x="28" y="84" width="7" height="4" rx="1"/><rect x="38" y="84" width="7" height="4" rx="1"/><rect x="48" y="84" width="7" height="4" rx="1"/><rect x="58" y="84" width="7" height="4" rx="1"/><rect x="36" y="90" width="26" height="3.4" rx="1.6"/></g></g>';
+  case "santa":return '<path d="M28 28 Q34 6 58 6 Q76 6 80 20 Q70 14 62 20 Q44 28 28 28 Z" fill="#d93b3b"/><rect x="26" y="25" width="50" height="10" rx="5" fill="#ffffff"/><circle cx="81" cy="22" r="7" fill="#ffffff"/><ellipse cx="50" cy="68" rx="17" ry="13" fill="#ffffff" opacity=".92"/>';
+  case "helmet":return '<circle cx="50" cy="46" r="38" fill="rgba(190,225,255,.28)" stroke="#bcd9f5" stroke-width="4"/><path d="M78 16 l1.8 4 4.2.5 -3.1 2.9.8 4.1 -3.7 -2 -3.7 2 .8 -4.1 -3.1 -2.9 4.2 -.5 Z" fill="#ffd166"/>';
+  default:return "";
+ }
+}
+function catSVG(c){
+ return '<svg viewBox="0 0 100 100" aria-hidden="true">'
+ +'<path d="M76 82 Q96 78 92 58" fill="none" stroke="'+c.fur+'" stroke-width="7" stroke-linecap="round"/>'
+ +'<ellipse cx="50" cy="84" rx="24" ry="13" fill="'+c.fur+'"/>'
+ +'<ellipse cx="50" cy="86" rx="14" ry="9" fill="'+c.belly+'"/>'
+ +'<path d="M28 34 L24 12 L44 24 Z" fill="'+c.fur+'"/><path d="M72 34 L76 12 L56 24 Z" fill="'+c.fur+'"/>'
+ +'<path d="M30 30 L28 18 L40 25 Z" fill="'+c.ear+'"/><path d="M70 30 L72 18 L60 25 Z" fill="'+c.ear+'"/>'
+ +'<circle cx="50" cy="48" r="27" fill="'+c.fur+'"/>'
+ +'<ellipse cx="50" cy="58" rx="15" ry="11" fill="'+c.belly+'"/>'
+ +'<circle cx="40" cy="46" r="3.4" fill="#3a2a22"/><circle cx="60" cy="46" r="3.4" fill="#3a2a22"/>'
+ +'<circle cx="41.2" cy="44.8" r="1.2" fill="#fff"/><circle cx="61.2" cy="44.8" r="1.2" fill="#fff"/>'
+ +'<path d="M47 54 Q50 52 53 54 Q50 58 47 54 Z" fill="#ff8fb5"/>'
+ +'<path d="M50 56 Q50 60 45 60 M50 56 Q50 60 55 60" fill="none" stroke="#8a6a55" stroke-width="1.8" stroke-linecap="round"/>'
+ +'<ellipse cx="32" cy="56" rx="5" ry="3.4" fill="#ffb3c2" opacity=".8"/><ellipse cx="68" cy="56" rx="5" ry="3.4" fill="#ffb3c2" opacity=".8"/>'
+ +'<g stroke="#c9a98f" stroke-width="1.6" stroke-linecap="round"><path d="M22 52 L12 50 M23 58 L13 60 M78 52 L88 50 M77 58 L87 60"/></g>'
+ +accessory(c.acc)
+ +'</svg>';
+}
+const MIMI={fur:"#ffffff",belly:"#fff0f3",ear:"#ffc2d1",acc:"bow"};
+
+/* ---- rendering (cached sections so shelf animation doesn't restart) ---- */
+let sigShelf="",sigShop="",sigAch="";
 function render(){
  const t=I18N[lang];
  document.documentElement.lang=lang;
@@ -167,75 +290,159 @@ function render(){
  $("cps").textContent=fmt(cps());
  $("totalcats").textContent=totalCats();
  $("taplabel").textContent=t.tap+" +"+fmt(tapPower());
- // shelf: show up to 40 cat emoji, bobbing
- let shelf="",shown=0;
- for(const c of CATS){const n=Math.min(S.counts[c.id]||0,12);for(let i=0;i<n&&shown<40;i++,shown++)shelf+='<span class="bob" style="animation-delay:'+((shown%7)*0.3)+'s">'+c.emo+'</span>';}
- $("catshelf").innerHTML=shelf;
- // shop
- $("shop").innerHTML=CATS.map(c=>{
-  const n=S.counts[c.id]||0,co=cost(c);
-  const desc=lang==="ja"?c.descJa:c.descEn;
-  return '<div class="item"><div class="emo">'+c.emo+'</div><div class="info"><div class="name">'+c[lang]+'</div><div class="desc">+'+fmt(c.cps*allMult())+' '+t.per+(desc?'<br>'+desc:'')+'</div></div><div class="count">'+n+'</div><button class="buy" data-cat="'+c.id+'" '+(S.coins<co?"disabled":"")+'>🪙 '+fmt(co)+'</button></div>';
- }).join("");
- document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>buyCat(b.dataset.cat));
- // upgrades
- const avail=UPGS.filter(u=>!S.upgs[u.id]);
- $("upgs").innerHTML=avail.length?avail.map(u=>
-  '<div class="item"><div class="emo">'+u.emo+'</div><div class="info"><div class="name">'+u[lang]+'</div></div><button class="buy" data-upg="'+u.id+'" '+(S.coins<u.cost?"disabled":"")+'>🪙 '+fmt(u.cost)+'</button></div>'
- ).join(""):'<div class="desc" style="color:var(--muted)">✨ MAX</div>';
- document.querySelectorAll("[data-upg]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.upg));
+ $("foot").textContent=t.foot(offlineCapHours());
+ const frenzyLeft=Math.ceil((frenzyUntil-Date.now())/1000);
+ $("statusline").textContent=frenzyLeft>0?t.frenzy(frenzyLeft):"";
+ const pending=pendingBells();
+ $("bellinfo").textContent=t.bells(S.bells,fmt(bellMult()*100)/100===Math.floor(bellMult())?bellMult().toFixed(0):bellMult().toFixed(2));
+ $("shrineinfo").textContent=t.shrineInfo(pending);
+ const pb=$("prestige");pb.textContent=t.prestigeBtn(pending);pb.disabled=pending<1;
+ // shelf: up to 36 SVG cats walking/bobbing (rebuild only when counts change)
+ const shelfSig=CATS.map(c=>Math.min(S.counts[c.id]||0,6)).join(",");
+ if(shelfSig!==sigShelf){
+  sigShelf=shelfSig;
+  let shelf="",shown=0;
+  for(const c of CATS){const n=Math.min(S.counts[c.id]||0,6);
+   for(let i=0;i<n&&shown<36;i++,shown++)
+    shelf+='<span class="shelfcat" title="'+c[lang]+'" style="animation-delay:'+((shown%9)*0.28)+'s;animation-duration:'+(2.2+(shown%5)*0.35)+'s">'+catSVG(c)+'</span>';}
+  $("catshelf").innerHTML=shelf;
+ }
+ // shop + upgrades (rebuild only when something visible changes)
+ const shopSig=lang+"|"+CATS.map(c=>(S.counts[c.id]||0)+":"+(S.coins>=cost(c)?1:0)).join(",")
+   +"|"+UPGS.map(u=>(S.upgs[u.id]?"x":(S.coins>=u.cost?1:0))).join(",")+"|"+allMult();
+ if(shopSig!==sigShop){
+  sigShop=shopSig;
+  $("shop").innerHTML=CATS.map(c=>{
+   const n=S.counts[c.id]||0,co=cost(c);
+   const desc=lang==="ja"?c.descJa:c.descEn;
+   return '<div class="item"><div class="emo">'+catSVG(c)+'</div><div class="info"><div class="name">'+c.emo+' '+c[lang]+'</div><div class="desc">+'+fmt(c.cps*allMult())+' '+t.per+(desc?'<br>'+desc:'')+'</div></div><div class="count">'+n+'</div><button class="buy" data-cat="'+c.id+'" '+(S.coins<co?"disabled":"")+'>🪙 '+fmt(co)+'</button></div>';
+  }).join("");
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>buyCat(b.dataset.cat));
+  const avail=UPGS.filter(u=>!S.upgs[u.id]);
+  $("upgs").innerHTML=avail.length?avail.map(u=>
+   '<div class="item"><div class="emo">'+u.emo+'</div><div class="info"><div class="name">'+u[lang]+'</div></div><button class="buy" data-upg="'+u.id+'" '+(S.coins<u.cost?"disabled":"")+'>🪙 '+fmt(u.cost)+'</button></div>'
+  ).join(""):'<div class="desc" style="color:var(--muted)">✨ MAX</div>';
+  document.querySelectorAll("[data-upg]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.upg));
+ }
  // achievements
- $("ach").innerHTML=ACHS.map(a=>{
-  const on=a.need?S.total>=a.need:totalCats()>=a.cats;
-  return '<span class="'+(on?"on":"")+'">'+(on?"🏆 ":"🔒 ")+a[lang]+'</span>';
- }).join("");
+ const achSig=lang+"|"+ACHS.map(a=>a.test()?1:0).join("");
+ if(achSig!==sigAch){
+  sigAch=achSig;
+  $("ach").innerHTML=ACHS.map(a=>{
+   const on=a.test();
+   return '<span class="'+(on?"on":"")+'">'+(on?"🏆 ":"🔒 ")+a[lang]+'</span>';
+  }).join("");
+ }
+}
+function checkAchievements(notify){
+ if(!Array.isArray(S.achSeen))S.achSeen=[];
+ for(const a of ACHS){
+  if(a.test()&&!S.achSeen.includes(a.id)){
+   S.achSeen.push(a.id);
+   if(notify)toast(I18N[lang].achGet(a[lang]));
+  }
+ }
 }
 function buyCat(id){
  const c=CATS.find(x=>x.id===id),co=cost(c);
  if(S.coins<co)return;
- S.coins-=co;S.counts[id]=(S.counts[id]||0)+1;save();render();
+ S.coins-=co;S.counts[id]=(S.counts[id]||0)+1;save();checkAchievements(true);render();
 }
 function buyUpg(id){
  const u=UPGS.find(x=>x.id===id);
  if(!u||S.coins<u.cost||S.upgs[id])return;
  S.coins-=u.cost;S.upgs[id]=true;save();render();
 }
+$("bigcat").innerHTML=catSVG(MIMI);
 $("bigcat").addEventListener("pointerdown",e=>{
- const p=tapPower();S.coins+=p;S.total+=p;
+ const p=tapPower();earn(p);S.taps++;
  const f=document.createElement("div");f.className="float";f.textContent="+"+fmt(p);
  const r=$("cafe").getBoundingClientRect();
  f.style.left=((e.clientX-r.left)+(Math.random()*40-20))+"px";
  f.style.top=((e.clientY-r.top)-10)+"px";
  $("cafe").appendChild(f);setTimeout(()=>f.remove(),1000);
+ checkAchievements(true);
  render();
 });
-$("langbtn").onclick=()=>{lang=lang==="en"?"ja":"en";render();};
+$("langbtn").onclick=()=>{lang=lang==="en"?"ja":"en";sigShelf="";render();};
 $("share").onclick=async()=>{
- const text=I18N[lang].shareText(fmt(S.total),totalCats(),fmt(cps()))+"\n"+location.href;
+ const text=I18N[lang].shareText(fmt(S.total),totalCats(),fmt(cps()),S.bells)+"\n"+location.href;
  try{await navigator.clipboard.writeText(text);toast(I18N[lang].copied);}
  catch(e){prompt("Copy:",text);}
 };
 $("reset").onclick=()=>{
  if(!confirm(I18N[lang].confirmReset))return;
- S={coins:0,total:0,counts:{},upgs:{},last:Date.now()};save();render();
+ S=Object.assign({},DEFAULTS,{counts:{},upgs:{},achSeen:[],last:Date.now(),runTotal:0,lastDaily:todayStr(),dailyStreak:1});
+ frenzyUntil=0;sigShelf=sigShop=sigAch="";save();render();
 };
-// offline earnings (cap 8h)
+$("prestige").onclick=()=>{
+ const pending=pendingBells();
+ if(pending<1)return;
+ if(!confirm(I18N[lang].confirmPrestige(pending)))return;
+ S.bells+=pending;S.prestiges++;
+ S.coins=0;S.counts={};S.upgs={};S.runTotal=0;
+ frenzyUntil=0;sigShelf=sigShop=sigAch="";
+ save();checkAchievements(false);render();
+ toast(I18N[lang].prestiged(pending,S.bells));
+};
+/* ---- golden fish ---- */
+function spawnGolden(){
+ if(document.getElementById("goldenfish"))return;
+ const fish=document.createElement("button");
+ fish.id="goldenfish";fish.textContent="🐠";fish.setAttribute("aria-label","Golden fish");
+ fish.style.top=(46+Math.random()*150)+"px";
+ fish.onclick=()=>{
+  fish.remove();S.golden++;
+  if(Math.random()<0.5){
+   frenzyUntil=Date.now()+30000;
+   toast(I18N[lang].frenzy(30));
+  }else{
+   const gain=Math.max(100,Math.min(S.coins*0.15+tapPower()*20,cps()*600+tapPower()*50));
+   earn(gain);
+   toast(I18N[lang].goldenCoins(fmt(gain)));
+  }
+  save();checkAchievements(true);render();
+ };
+ $("cafe").appendChild(fish);
+ setTimeout(()=>{if(fish.parentNode)fish.remove();},12500);
+}
+function scheduleGolden(first){
+ const base=first?(20000+Math.random()*30000):(45000+Math.random()*75000);
+ setTimeout(()=>{spawnGolden();scheduleGolden(false);},S.upgs.lure?base/2:base);
+}
+/* ---- offline earnings + daily bonus ---- */
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 (function(){
- const away=Math.min((Date.now()-(S.last||Date.now()))/1000,8*3600);
+ const messages=[];
+ const away=Math.min((Date.now()-(S.last||Date.now()))/1000,offlineCapHours()*3600);
  const gain=cps()*away;
- if(gain>=10){S.coins+=gain;S.total+=gain;setTimeout(()=>toast(I18N[lang].offline(fmt(gain))),600);}
+ if(gain>=10){earn(gain);messages.push(I18N[lang].offline(fmt(gain)));}
+ const today=todayStr();
+ if(S.lastDaily!==today){
+  const yesterday=todayStr(new Date(Date.now()-86400000));
+  S.dailyStreak=(S.lastDaily===yesterday)?(S.dailyStreak||0)+1:1;
+  S.lastDaily=today;
+  const bonus=Math.max(500,cps()*1800)*(1+0.1*Math.min(S.dailyStreak-1,6));
+  earn(bonus);
+  messages.push(I18N[lang].daily(fmt(bonus),S.dailyStreak));
+ }
+ if(messages.length)setTimeout(()=>toast(messages.join(" ")),700);
 })();
-// main loop: 10 ticks/sec, save every 5s
+checkAchievements(false); /* old saves: mark already-earned achievements silently */
+save();
+/* main loop: 10 ticks/sec, render twice a sec, save every 5s */
 let tick=0,lastT=performance.now();
 setInterval(()=>{
  const now=performance.now(),dt=(now-lastT)/1000;lastT=now;
- const gain=cps()*dt;S.coins+=gain;S.total+=gain;
- if(++tick%5===0)render(); else {$("coins").textContent="🪙 "+fmt(S.coins);}
+ earn(cps()*dt);
+ if(++tick%5===0){render();if(tick%25===0)checkAchievements(true);}
+ else {$("coins").textContent="🪙 "+fmt(S.coins);}
  if(tick%50===0)save();
 },100);
 window.addEventListener("beforeunload",save);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save();});
 render();
+scheduleGolden(true);
 </script>
 </body>
 </html>
