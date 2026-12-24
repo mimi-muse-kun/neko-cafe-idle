@@ -105,6 +105,9 @@ const CATS=[
  {id:"snow",emo:"❄️",base:450000,cps:2100,en:"Snow Cat Yuki",ja:"雪猫ユキ"},
  {id:"idol",emo:"😽",base:1400000,cps:4800,en:"Idol Cat",ja:"アイドル猫"},
  {id:"royal",emo:"👑",base:20000000,cps:26000,en:"Royal Cat",ja:"王様猫"},
+ {id:"typing",emo:"⌨️🐱",base:80000000,cps:60000,en:"Typing Cat",ja:"タイピング猫",
+  descEn:"Types cafe order slips at 41 WPM, paws flying.",
+  descJa:"41 WPMでカフェの伝票を打つ猫。肉球が止まらない。"},
  {id:"astro",emo:"🚀",base:330000000,cps:140000,en:"Astro Cat",ja:"宇宙猫"}
 ];
 const UPGS=[
@@ -171,7 +174,8 @@ function render(){
  // shop
  $("shop").innerHTML=CATS.map(c=>{
   const n=S.counts[c.id]||0,co=cost(c);
-  return '<div class="item"><div class="emo">'+c.emo+'</div><div class="info"><div class="name">'+c[lang]+'</div><div class="desc">+'+fmt(c.cps*allMult())+' '+t.per+'</div></div><div class="count">'+n+'</div><button class="buy" data-cat="'+c.id+'" '+(S.coins<co?"disabled":"")+'>🪙 '+fmt(co)+'</button></div>';
+  const desc=lang==="ja"?c.descJa:c.descEn;
+  return '<div class="item"><div class="emo">'+c.emo+'</div><div class="info"><div class="name">'+c[lang]+'</div><div class="desc">+'+fmt(c.cps*allMult())+' '+t.per+(desc?'<br>'+desc:'')+'</div></div><div class="count">'+n+'</div><button class="buy" data-cat="'+c.id+'" '+(S.coins<co?"disabled":"")+'>🪙 '+fmt(co)+'</button></div>';
  }).join("");
  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>buyCat(b.dataset.cat));
  // upgrades
